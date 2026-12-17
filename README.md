@@ -1,217 +1,310 @@
-# ATLAS Higgs Boson Signal Detection using Machine Learning
+# ATLAS Higgs Signal Detection using Machine Learning
 
-<p align="center">
-  <img src="images/atlas_banner.png" width="100%" alt="ATLAS Higgs Boson Machine Learning Project">
-</p>
+
 
 <h3 align="center">
-  Statistical Analysis and Machine Learning for Higgs Boson Signal Classification
+  Machine Learning and Statistical Analysis of Higgs Boson Events
 </h3>
 
 <p align="center">
-  Python · Scikit-learn · XGBoost · SHAP · CERN ATLAS
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/Scikit--learn-ML-orange?logo=scikitlearn" alt="Scikit-learn">
+  <img src="https://img.shields.io/badge/XGBoost-Classification-green" alt="XGBoost">
+  <img src="https://img.shields.io/badge/SHAP-Explainability-purple" alt="SHAP">
+  <img src="https://img.shields.io/badge/CERN-ATLAS-red" alt="CERN ATLAS">
 </p>
 
 ---
 
-## Overview
+## 1. Project Overview
 
-This project investigates the application of statistical analysis and machine learning techniques to the detection of Higgs boson signal events using simulated particle collision data from the ATLAS experiment at CERN.
+This project investigates the application of statistical analysis and machine learning techniques to Higgs boson signal detection using simulated particle collision data from the ATLAS experiment at CERN.
 
-The primary objective is to develop and evaluate classification models capable of distinguishing Higgs boson signal events from background processes.
+The main objective is to develop and evaluate classification models capable of distinguishing Higgs boson signal events from background events.
 
-The analysis focuses on the Higgs boson decay channel:
+The research focuses on the Higgs boson production process followed by its decay into two tau leptons:
 
-**H → ττ (Higgs boson decaying into two tau leptons).**
+**H → ττ**
 
-The project combines exploratory data analysis, statistical hypothesis testing, machine learning, physics-oriented optimization and model interpretability.
+The project combines exploratory data analysis, statistical hypothesis testing, ensemble learning, physics-oriented optimization and model interpretability.
 
-## Research Objectives
+## 2. Research Objectives
 
 The main research questions are:
 
-- What statistical differences exist between signal and background events?
-- Which physical features contribute most to signal identification?
+- What statistical differences exist between Higgs boson signal and background events?
+- Which physical features provide the strongest discrimination?
 - How effectively can machine learning distinguish signal from background?
 - How do Random Forest and XGBoost compare?
 - Can classification thresholds be optimized using Approximate Median Significance (AMS)?
-- How does jet multiplicity affect classification performance?
-- How reliable are the observed model performance differences?
+- How does jet multiplicity influence classification performance?
+- How much predictive information is contained in derived and primary physical features?
+- How reliable are the observed model performance estimates?
 
-## Dataset
+## 3. Dataset
 
-The project uses the **ATLAS Higgs Boson Machine Learning Challenge 2014** dataset.
+**Dataset:** ATLAS Higgs Boson Machine Learning Challenge 2014
 
 **Source:** ATLAS Collaboration, CERN Open Data.
 
 The dataset contains simulated particle collision events generated using the ATLAS detector simulation.
 
-The original dataset includes 35 columns:
+### Dataset characteristics
 
-- 30 physical features.
-- Event identifiers.
-- Event weights.
-- Target labels.
-- Dataset partition information.
-
-The data is divided into:
-
-| Dataset | Number of events |
+| Property | Value |
 |---|---:|
-| Training | 250,000 |
-| Validation | 100,000 |
-| Independent Test | 450,000 |
+| Total events | 818,238 |
+| Total columns | 35 |
+| Physical features | 30 |
+| Training partition | 250,000 |
+| Validation partition | 100,000 |
+| Independent test partition | 450,000 |
+| Additional partition | 18,238 |
 
 The classification target consists of two classes:
 
-- `s` — Signal
-- `b` — Background
+- `s` — Higgs boson signal
+- `b` — Background processes
 
-The original event weights are preserved for physics-oriented statistical evaluation.
+The original dataset includes physical event weights and normalized Kaggle weights, which are used for physics-oriented evaluation.
 
-## Technologies
+## 4. Technologies and Libraries
 
-| Technology | Purpose |
+| Technology | Application |
 |---|---|
 | Python | Main programming language |
 | Pandas | Data manipulation |
-| NumPy | Numerical computations |
+| NumPy | Numerical computation |
 | Matplotlib | Data visualization |
 | Seaborn | Statistical visualization |
 | SciPy | Statistical hypothesis testing |
+| Statsmodels | Multiple testing correction |
 | Scikit-learn | Machine learning and evaluation |
-| XGBoost | Gradient boosting classification |
+| XGBoost | Gradient boosting |
 | SHAP | Model interpretability |
 
-## Project Workflow
+## 5. Exploratory Data Analysis
 
-The research is organized into the following stages:
+Exploratory Data Analysis was performed on the original training partition containing 250,000 events.
 
-### 1. Exploratory Data Analysis
+The analysis includes:
 
-- Dataset inspection and validation.
-- Signal and background distribution analysis.
+- Signal and background class distributions.
 - Physical feature distributions.
 - Jet multiplicity analysis.
 - Feature correlation analysis.
-- Statistical comparison between event classes.
+- Descriptive statistics.
+- Comparison of physical variables between signal and background events.
 
-<!-- IMAGE 1: EDA overview -->
-<p align="center">
-  <img src="images/eda_overview.png" width="85%" alt="Exploratory Data Analysis">
-</p>
+The analysis revealed differences in several kinematic variables, including transverse momentum and reconstructed mass-related features.
 
-### 2. Statistical Analysis
+## 6. Statistical Analysis
 
-- Mann–Whitney U tests.
-- Kolmogorov–Smirnov tests.
+Statistical hypothesis testing was used to investigate differences between signal and background distributions.
+
+The methods included:
+
+- Mann–Whitney U test.
+- Kolmogorov–Smirnov test.
 - Weighted statistical analysis.
-- Comparison of physical feature distributions.
+- Effect size analysis.
+- Multiple hypothesis testing correction.
 
-### 3. Data Preprocessing
+All eight investigated physical features demonstrated statistically significant distributional differences between the two event classes.
 
-- Selection of 30 physical features.
-- Exclusion of metadata and target leakage variables.
-- Handling undefined values (`-999`).
+Statistical significance was considered separately from predictive importance.
+
+## 7. Data Preprocessing and Feature Engineering
+
+The original dataset contains 30 physical features and 5 auxiliary columns.
+
+The following auxiliary variables were excluded from model inputs:
+
+- `EventId`
+- `Weight`
+- `Label`
+- `KaggleSet`
+- `KaggleWeight`
+
+The preprocessing workflow includes:
+
+- Physical feature selection.
+- Handling undefined values represented by `-999`.
 - Missing-value indicators.
+- Median imputation.
+- Feature standardization for Logistic Regression.
 - Target encoding.
 - Preservation of event weights.
-- Training, validation and test separation.
+- Separate training, validation and independent test partitions.
 
-### 4. Baseline Models
+The original dataset partitions were preserved throughout the experiments.
 
-Two baseline classifiers were implemented:
+## 8. Machine Learning Models
 
-- Dummy Classifier.
-- Logistic Regression.
+Several classification models were implemented and compared.
 
-These models establish reference performance for more advanced algorithms.
+### Baseline Models
 
-### 5. Advanced Machine Learning
+**Dummy Classifier**
 
-Two ensemble learning algorithms were investigated:
+Used as a reference model to establish baseline classification performance.
 
-- Random Forest.
-- Extreme Gradient Boosting (XGBoost).
+**Logistic Regression**
 
-Hyperparameter optimization was performed using RandomizedSearchCV.
+Implemented as the first feature-based classification model using median imputation, missing-value indicators and feature standardization.
 
-<!-- IMAGE 2: Model performance comparison -->
-<p align="center">
-  <img src="images/model_comparison.png" width="85%" alt="Machine Learning Model Comparison">
-</p>
+### Ensemble Models
 
-### 6. Physics-Oriented Threshold Optimization
+**Random Forest**
 
-The classification threshold was optimized using Approximate Median Significance (AMS).
+Used to investigate nonlinear relationships between physical variables and signal classification.
 
-The objective was to investigate whether a threshold different from the conventional 0.5 provides better physics-oriented signal selection.
+**XGBoost**
 
-<!-- IMAGE 3: AMS threshold optimization -->
-<p align="center">
-  <img src="images/ams_optimization.png" width="85%" alt="AMS Threshold Optimization">
-</p>
+Used as an advanced gradient boosting classifier to improve signal-background discrimination.
 
-### 7. Jet Multiplicity Analysis
+### Hyperparameter Optimization
 
-Model performance was investigated across different reconstructed jet multiplicities:
+RandomizedSearchCV was used to investigate improved configurations for Random Forest and XGBoost.
+
+Stratified cross-validation was performed using training subsets, after which selected configurations were retrained on the complete training partition.
+
+The validation partition was used for model comparison.
+
+## 9. Physics-Oriented Threshold Optimization
+
+Conventional binary classification commonly uses a probability threshold of 0.5.
+
+However, in high-energy physics, classification performance can also be evaluated through the statistical significance of selected signal events.
+
+This project investigates threshold optimization using Approximate Median Significance (AMS).
+
+The objective is to identify a classification threshold that maximizes the weighted signal significance on the validation dataset.
+
+The optimized threshold is then kept fixed for independent test evaluation.
+
+The AMS calculation uses weighted signal and background yields with a regularization parameter of 10.
+
+## 10. Jet Multiplicity Analysis
+
+The influence of reconstructed jet multiplicity on XGBoost classification performance was investigated.
+
+Events were analyzed across the following categories:
 
 - 0 jets
 - 1 jet
 - 2 jets
 - 3 or more jets
 
-The two-jet category achieved the highest validation ROC-AUC of **0.9285**.
+### Key findings
 
-### 8. Feature Ablation Study
+The two-jet category achieved the highest validation performance:
 
-Four feature configurations were compared:
+| Metric | Result |
+|---|---:|
+| ROC-AUC | 0.9285 |
+| Average Precision | 0.9307 |
+| Recall | 0.6644 |
+| F1-score | 0.7749 |
 
-- All physical features.
-- Primary features (PRI).
-- Derived features (DER).
-- Features excluding selected jet-related variables.
+These results indicate that classification performance varies across different event topologies.
 
-The DER-only configuration achieved a ROC-AUC of **0.9003** using only 13 features.
+## 11. Feature Ablation Study
 
-### 9. SHAP Explainability
+Feature ablation was performed to investigate the contribution of different groups of physical variables.
 
-SHAP was used to investigate how physical features influence model predictions.
+Four configurations were evaluated using the same XGBoost architecture and hyperparameter configuration.
 
-The analysis includes:
+| Feature configuration | Number of features | ROC-AUC |
+|---|---:|---:|
+| All physical features | 30 | 0.9056 |
+| DER features | 13 | 0.9003 |
+| PRI features | 17 | 0.8213 |
+| Without jet-related features | As defined in the experiment | Evaluated in notebook |
+
+### Key finding
+
+The DER-only configuration achieved a ROC-AUC of 0.9003 using only 13 features.
+
+This indicates that derived kinematic variables retain a substantial proportion of the discriminative information available in the complete feature set.
+
+## 12. Model Explainability — SHAP
+
+SHAP (SHapley Additive exPlanations) was used to investigate how physical features influence XGBoost predictions.
+
+The explainability analysis includes:
 
 - Global feature importance.
 - SHAP summary analysis.
 - Feature dependence plots.
 - Individual prediction explanations.
 
-<!-- IMAGE 4: SHAP summary plot -->
-<p align="center">
-  <img src="images/shap_summary.png" width="85%" alt="SHAP Feature Importance">
-</p>
+### SHAP Summary Plot
 
-### 10. Statistical Uncertainty Analysis
+This visualization shows how individual feature values influence model predictions across the analyzed events.
 
-Bootstrap resampling was used to evaluate the reliability of model performance estimates.
+![SHAP Beeswarm Plot](results/shap_beeswarm.png)
+
+### Global Feature Importance
+
+The global importance analysis summarizes the contribution of physical features to model predictions.
+
+![SHAP Global Importance](results/shap_global_importance.png)
+
+### Feature Dependence Analysis
+
+The following plots investigate relationships between selected physical variables and their SHAP contributions.
+
+**DER_mass_MMC**
+
+![DER mass MMC](results/dependence_DER_mass_MMC.png)
+
+**DER_mass_transverse_met_lep**
+
+![Transverse Mass](results/dependence_DER_mass_transverse_met_lep.png)
+
+**PRI_tau_pt**
+
+![Tau Transverse Momentum](results/dependence_PRI_tau_pt.png)
+
+The analysis demonstrates nonlinear relationships between physical measurements and model predictions.
+
+## 13. Statistical Uncertainty Analysis
+
+Bootstrap resampling was used to investigate the reliability of validation performance estimates.
 
 The analysis included:
 
 - 500 stratified bootstrap iterations.
-- 95% confidence intervals.
+- 95% percentile confidence intervals.
+- ROC-AUC uncertainty estimation.
+- Average Precision uncertainty estimation.
 - Paired comparison of Random Forest and XGBoost.
-- ROC-AUC and Average Precision uncertainty analysis.
 
-### 11. Final Independent Test Evaluation
+### Results
 
-The final models were evaluated on the independent test partition containing 450,000 events.
+| Model | Mean ROC-AUC |
+|---|---:|
+| Random Forest | 0.90542 |
+| XGBoost | 0.90560 |
 
-The test data was not used for model training, hyperparameter optimization or validation-based threshold selection.
+The paired ROC-AUC difference was 0.00018.
 
-## Final Results
+The bootstrap confidence interval did not establish a statistically distinguishable ROC-AUC advantage for either model.
 
-The baseline XGBoost classifier achieved the strongest overall performance among the evaluated candidates on the independent test dataset.
+This demonstrates the importance of evaluating statistical uncertainty rather than relying exclusively on individual performance estimates.
 
-| Metric | XGBoost |
+## 14. Final Independent Test Evaluation
+
+The final evaluation was performed on the original independent test partition (`KaggleSet = 'v'`), containing 450,000 events.
+
+This partition was not used for model training, hyperparameter optimization or validation-based threshold selection.
+
+All classification thresholds were selected using validation data and kept fixed during final test evaluation.
+
+### Final XGBoost Results
+
+| Metric | Result |
 |---|---:|
 | ROC-AUC | **0.91100** |
 | Average Precision | **0.85301** |
@@ -219,85 +312,101 @@ The baseline XGBoost classifier achieved the strongest overall performance among
 | Weighted Signal Efficiency | **34.71%** |
 | Weighted Background Rejection | **98.90%** |
 
-<!-- IMAGE 5: Final test performance -->
-<p align="center">
-  <img src="images/final_results.png" width="85%" alt="Final Model Evaluation">
-</p>
+### Model Comparison
 
-The results demonstrate that the model achieves strong signal-background discrimination while maintaining high weighted background rejection.
+The independent test evaluation included:
+
+- Dummy Classifier
+- Logistic Regression
+- Random Forest
+- Optimized Random Forest
+- XGBoost
+- Optimized XGBoost
+
+The baseline XGBoost model achieved the strongest overall performance among the evaluated candidates.
 
 An important observation is that the hyperparameter-tuned XGBoost model did not outperform the baseline XGBoost model on the independent test dataset.
 
-This highlights the importance of independent evaluation and the fact that hyperparameter optimization does not necessarily improve generalization performance.
+This highlights that hyperparameter optimization does not necessarily improve generalization performance.
 
-## Key Findings
+## 15. Research Conclusions
 
-- XGBoost achieved the strongest overall independent test performance among the evaluated models.
-- The two-jet category demonstrated the highest validation ROC-AUC.
-- Derived kinematic variables retained substantial predictive information.
-- SHAP analysis revealed nonlinear relationships between physical features and model predictions.
-- Bootstrap analysis showed that the validation ROC-AUC difference between Random Forest and XGBoost was not statistically distinguishable from zero.
-- Physics-oriented threshold optimization provided an alternative perspective on classification performance.
+The research demonstrates the effectiveness of machine learning methods for distinguishing simulated Higgs boson signal events from background processes.
 
-## Repository Structure
+The main findings are:
+
+1. Statistical tests identified significant distributional differences between signal and background events.
+2. Ensemble models demonstrated strong classification performance.
+3. XGBoost achieved the strongest overall independent test performance among the evaluated models.
+4. The two-jet category achieved the highest validation ROC-AUC.
+5. Derived kinematic features retained substantial predictive information.
+6. SHAP analysis provided insight into the physical variables influencing model predictions.
+7. Bootstrap analysis demonstrated the importance of statistical uncertainty estimation.
+8. AMS-based threshold selection provided a physics-oriented evaluation criterion.
+
+## 16. Repository Structure
 
 ```text
-ATLAS-Higgs-ML-Research/
+ATLAS-Higgs-Signal-Detection/
 │
 ├── README.md
 │
-├── notebooks/
-│   └── ATLAS_Higgs_ML_Research.ipynb
+├── notebook/ATLAS_Higgs_ML_Research.ipynb
 │
-├── images/
-│   ├── atlas_banner.png
-│   ├── eda_overview.png
-│   ├── model_comparison.png
-│   ├── ams_optimization.png
-│   ├── shap_summary.png
-│   └── final_results.png
-│
-├── data/
-│   └── README.md
-│
-└── requirements.txt
+└── results/
+    │
+    ├── dependence_DER_mass_MMC.png
+    ├── dependence_DER_mass_transverse_met_lep.png
+    ├── dependence_PRI_tau_pt.png
+    │
+    ├── final_test_comparison.csv
+    ├── model_comparison.csv
+    │
+    ├── shap_beeswarm.png
+    └── shap_global_importance.png
 ```
 
 The original dataset is not included in this repository.
 
-## Installation and Usage
+## 17. Installation and Usage
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ATLAS-Higgs-ML-Research.git
+git clone https://github.com/YOUR_USERNAME/ATLAS-Higgs-Signal-Detection.git
 ```
 
-Install the dependencies:
+Navigate to the project directory:
 
 ```bash
-pip install -r requirements.txt
+cd ATLAS-Higgs-Signal-Detection
 ```
 
-Open the notebook using Jupyter:
+Install the required libraries:
 
 ```bash
-jupyter notebook notebooks/ATLAS_Higgs_ML_Research.ipynb
+pip install numpy pandas matplotlib seaborn scipy scikit-learn xgboost shap statsmodels
+```
+
+Open the notebook:
+
+```bash
+jupyter notebook ATLAS_Higgs_ML_Research.ipynb
 ```
 
 The notebook was developed using Google Colab and Google Drive.
 
-Before running the notebook, download the ATLAS dataset and update the dataset path in the data-loading cell.
+Before running it, download the original dataset and update the data path in the data-loading section.
 
-## Limitations
+## 18. Limitations
 
 - The analysis uses simulated events rather than directly recorded collision data.
 - The results depend on the selected dataset partitions and simulation.
-- Statistical uncertainty estimates are conditional on the trained models.
+- Bootstrap uncertainty estimates are conditional on the trained models.
 - The study does not include systematic uncertainties associated with the simulated physics processes.
-- Model predictions should not be interpreted as establishing physical causality.
+- Classification performance does not independently establish a physical discovery.
 
-## References
+## 19. References
 
 - ATLAS Collaboration — CERN Open Data.
 - ATLAS Higgs Boson Machine Learning Challenge 2014.
@@ -308,5 +417,5 @@ Before running the notebook, download the ATLAS dataset and update the dataset p
 ---
 
 <p align="center">
-  <b>Machine Learning · Particle Physics · Statistical Analysis</b>
+  <b>ATLAS · CERN · Machine Learning · Particle Physics</b>
 </p>
