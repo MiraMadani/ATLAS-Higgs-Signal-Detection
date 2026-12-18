@@ -407,12 +407,14 @@ Before running it, download the original dataset and update the data path in the
 - Classification performance does not independently establish a physical discovery.
 
 ## 19. References
+<a href="https://opendata.cern.ch/record/328">ATLAS Collaboration — CERN Open Data</a>
+<a href="https://www.kaggle.com/c/higgs-boson">ATLAS Higgs Boson Machine Learning Challenge 2014</a>
+<a href="https://sklearn.org/stable/getting_started.html">Scikit-learn Documentation</a>
+<a href="https://xgboost.readthedocs.io/en/stable/">XGBoost Documentation</a>
+<a href="https://shap.readthedocs.io/en/latest/">SHAP Documentation</a>
 
-- ATLAS Collaboration — CERN Open Data.
-- ATLAS Higgs Boson Machine Learning Challenge 2014.
-- Scikit-learn Documentation.
-- XGBoost Documentation.
-- SHAP Documentation.
+
+
 
 ---
 
